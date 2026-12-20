@@ -59,12 +59,23 @@ function Entry() {
 
       <main className="entry-main" id="top">
         <section className="entry-hero" aria-labelledby="entry-title">
-          <p className="entry-kicker">A QUIET PLACE FOR MY EXPERIENCES</p>
-          <h1 id="entry-title">繁星喵的经历入口</h1>
-          <p className="entry-lede">
-            这里不堆放原始档案，只保留每个阶段整理后的经历摘要。
-            从初中记录生活开始，到研究生阶段继续探索语言、翻译与应用。
-          </p>
+          <div className="entry-hero-copy">
+            <p className="entry-kicker">A QUIET PLACE FOR MY EXPERIENCES</p>
+            <h1 id="entry-title">繁星喵的经历入口</h1>
+            <p className="entry-lede">
+              这里不堆放原始档案，只保留每个阶段整理后的经历摘要。
+              从初中记录生活开始，到研究生阶段继续探索语言、翻译与应用。
+            </p>
+          </div>
+          <figure className="entry-character" aria-label="繁星喵的二次元形象">
+            <img
+              src="./images/fanxingmiao-character.png"
+              alt="繁星喵的二次元猫耳形象，手持书本与钢笔"
+              width="768"
+              height="1152"
+            />
+            <figcaption>FANXINGMIAO · ORIGINAL CHARACTER</figcaption>
+          </figure>
         </section>
 
         <section className="entry-panel" aria-labelledby="stage-picker-title">

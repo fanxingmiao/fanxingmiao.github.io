@@ -437,7 +437,49 @@ button:focus-visible, a:focus-visible {
 }
 
 .entry-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  gap: clamp(32px, 6vw, 76px);
+  align-items: center;
+  max-width: none;
+}
+
+.entry-hero-copy {
   max-width: 780px;
+}
+
+.entry-character {
+  position: relative;
+  width: min(100%, 360px);
+  margin: 0;
+  justify-self: center;
+}
+
+.entry-character::before {
+  position: absolute;
+  inset: 9% 2% 4%;
+  z-index: -1;
+  border: 1px solid color-mix(in oklch, var(--color-accent) 24%, transparent);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 34%, color-mix(in oklch, var(--primitive-accent-light) 34%, transparent), transparent 58%),
+    color-mix(in oklch, var(--color-surface) 68%, transparent);
+  content: "";
+}
+
+.entry-character img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 24px 34px color-mix(in oklch, var(--primitive-ink) 16%, transparent));
+}
+
+.entry-character figcaption {
+  margin-top: 10px;
+  color: var(--color-muted);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-align: center;
 }
 
 .entry-kicker,
@@ -460,6 +502,11 @@ button:focus-visible, a:focus-visible {
   font-weight: 600;
   letter-spacing: -0.055em;
   line-height: 1.1;
+}
+
+.entry-hero h1 {
+  font-size: clamp(42px, 5.8vw, 76px);
+  white-space: nowrap;
 }
 
 .entry-lede,
@@ -777,9 +824,23 @@ button:focus-visible, a:focus-visible {
     padding-top: 42px;
   }
 
+  .entry-hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .entry-character {
+    order: -1;
+    width: min(72vw, 280px);
+  }
+
   .entry-hero h1,
   .period-hero h1 {
     font-size: clamp(38px, 12vw, 58px);
+  }
+
+  .entry-hero h1 {
+    white-space: normal;
   }
 
   .entry-period-grid,
